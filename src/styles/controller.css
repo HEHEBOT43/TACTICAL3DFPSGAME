@@ -1,0 +1,445 @@
+.pad-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  background: radial-gradient(circle at 50% 35%, #232830 0%, #14171d 70%, #0d1015 100%);
+  color: #eef4fb;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  touch-action: none;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pad-topbar {
+  min-height: 44px;
+  padding: 5px 12px;
+  background: rgba(12, 15, 20, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  z-index: 25;
+}
+
+.pad-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.pad-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 9px #f59e0b;
+  flex-shrink: 0;
+}
+
+.pad-status-dot.connected {
+  background: #22c55e;
+  box-shadow: 0 0 9px #22c55e;
+}
+
+.pad-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #e2e8f0;
+}
+
+.pad-tel-pill {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  white-space: nowrap;
+}
+
+.pad-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pad-icon-mini {
+  width: 34px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(241, 245, 249, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pad-icon-mini svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pad-icon-mini.active {
+  background: rgba(56, 189, 248, 0.32);
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+
+.pad-lobby-banner {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: rgba(14, 165, 233, 0.22);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.45);
+  font-size: 11px;
+  font-weight: 800;
+  color: #e0f2fe;
+  z-index: 24;
+}
+
+.pad-lobby-banner.visible {
+  display: flex;
+}
+
+.pad-deploy-btn {
+  padding: 5px 12px;
+  border-radius: 7px;
+  border: 1px solid #7dd3fc;
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+/* Main Fullscreen Tactical Control Surface (PUBG / CoD Mobile 4-Finger Layout) */
+.pad-surface {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pad-aim-zone {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.pad-aim-hint {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  text-align: center;
+}
+
+/* Circular Tactical Icon Buttons matching Reference Image */
+.pad-sym-btn {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: rgba(14, 18, 24, 0.56);
+  color: rgba(248, 250, 252, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  touch-action: none;
+  z-index: 10;
+  transition: transform 0.07s ease, background 0.08s ease, border-color 0.08s ease;
+}
+
+.pad-sym-btn svg {
+  width: 62%;
+  height: 62%;
+  pointer-events: none;
+}
+
+.pad-sym-btn.active,
+.pad-sym-btn:active {
+  transform: scale(0.93);
+  background: rgba(255, 255, 255, 0.26);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+/* Giant Top-Left Bullet Fire Button (4-Finger Claw Left Index) */
+.pb-fire-left {
+  left: clamp(16px, 3vw, 34px);
+  top: clamp(12px, 3vh, 22px);
+  width: clamp(78px, 12vw, 108px);
+  height: clamp(78px, 12vw, 108px);
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(15, 19, 25, 0.44);
+}
+
+.pb-fire-left.active,
+.pb-fire-left:active {
+  background: rgba(239, 68, 68, 0.52);
+  border-color: #fca5a5;
+}
+
+/* Giant Top-Right Scope Crosshair ADS Button (4-Finger Claw Right Index) */
+.pb-ads {
+  right: clamp(20px, 4vw, 48px);
+  top: clamp(12px, 3vh, 22px);
+  width: clamp(74px, 11.5vw, 102px);
+  height: clamp(74px, 11.5vw, 102px);
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(15, 19, 25, 0.48);
+}
+
+.pb-ads.active {
+  background: rgba(56, 189, 248, 0.44);
+  border-color: #7dd3fc;
+}
+
+/* Left Virtual Joystick + Upward Sprint-Lock Guide & Runner Icon */
+.pad-stick-wrap {
+  position: absolute;
+  left: clamp(32px, 8vw, 96px);
+  bottom: clamp(16px, 4vh, 28px);
+  width: clamp(124px, 18vw, 154px);
+  height: clamp(124px, 18vw, 154px);
+  z-index: 12;
+}
+
+.pad-sprint-rail {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 1.5px;
+  height: clamp(112px, 17vw, 144px);
+  transform: translateX(-50%);
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.65));
+  pointer-events: none;
+}
+
+.pad-sprint-node {
+  position: absolute;
+  left: 50%;
+  top: -54px;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(14, 18, 24, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  color: rgba(255, 255, 255, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.pad-sprint-node svg {
+  width: 24px;
+  height: 24px;
+}
+
+.pad-sprint-node.sprinting {
+  background: rgba(245, 158, 11, 0.72);
+  border-color: #fde68a;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
+}
+
+.pad-stick-base {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(14, 18, 24, 0.56);
+  border: 1.5px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+  touch-action: none;
+}
+
+.pad-stick-ring {
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.pad-stick-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42%;
+  height: 42%;
+  margin-left: -21%;
+  margin-top: -21%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.35), rgba(20, 25, 34, 0.85));
+  border: 1.8px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+/* Right Action Cluster (Iconic Arc matching PUBG / CoD Mobile Reference) */
+.pb-jump {
+  right: clamp(16px, 2.5vw, 28px);
+  bottom: clamp(134px, 32vh, 178px);
+  width: clamp(50px, 7.2vw, 60px);
+  height: clamp(50px, 7.2vw, 60px);
+}
+
+.pb-crouch {
+  right: clamp(46px, 7vw, 76px);
+  bottom: clamp(76px, 18vh, 108px);
+  width: clamp(50px, 7.2vw, 60px);
+  height: clamp(50px, 7.2vw, 60px);
+}
+
+.pb-fire-right {
+  right: clamp(14px, 2.2vw, 24px);
+  bottom: clamp(14px, 3vh, 24px);
+  width: clamp(54px, 8vw, 66px);
+  height: clamp(54px, 8vw, 66px);
+  border-color: rgba(248, 113, 113, 0.65);
+  background: rgba(127, 29, 29, 0.45);
+}
+
+.pb-fire-right.active,
+.pb-fire-right:active {
+  background: rgba(239, 68, 68, 0.72);
+  border-color: #ffffff;
+}
+
+.pb-reload {
+  right: clamp(118px, 16.5vw, 178px);
+  bottom: clamp(16px, 3.5vh, 28px);
+  width: clamp(48px, 6.8vw, 58px);
+  height: clamp(48px, 6.8vw, 58px);
+}
+
+.pb-power {
+  right: clamp(112px, 16vw, 170px);
+  bottom: clamp(84px, 20vh, 114px);
+  width: clamp(52px, 7.5vw, 62px);
+  height: clamp(52px, 7.5vw, 62px);
+  border-color: rgba(56, 189, 248, 0.72);
+  color: #7dd3fc;
+  background: rgba(14, 48, 72, 0.58);
+}
+
+.pb-melee {
+  right: clamp(86px, 12vw, 130px);
+  top: clamp(92px, 23vh, 132px);
+  width: clamp(44px, 6.2vw, 52px);
+  height: clamp(44px, 6.2vw, 52px);
+}
+
+/* Bottom-Center Weapon Silhouette Tray (exact PUBG/CoD Mobile slot strip!) */
+.pad-weapon-tray {
+  position: absolute;
+  bottom: clamp(10px, 2.5vh, 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 14;
+}
+
+.pad-w-card {
+  width: clamp(66px, 10vw, 88px);
+  height: clamp(34px, 5.8vh, 42px);
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: rgba(14, 18, 24, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(226, 232, 240, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.pad-w-card svg {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pad-w-card.active,
+.pad-w-card:active {
+  background: rgba(56, 189, 248, 0.34);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+/* Portrait Phone Support */
+@media (orientation: portrait) and (max-width: 680px) {
+  .pad-telemetry {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pb-fire-left {
+    left: 16px;
+    top: 16px;
+    width: 74px;
+    height: 74px;
+  }
+
+  .pb-ads {
+    right: 16px;
+    top: 16px;
+    width: 74px;
+    height: 74px;
+  }
+
+  .pad-stick-wrap {
+    left: 18px;
+    bottom: 72px;
+    width: 132px;
+    height: 132px;
+  }
+
+  .pb-jump { right: 16px; bottom: 204px; width: 52px; height: 52px; }
+  .pb-crouch { right: 20px; bottom: 138px; width: 52px; height: 52px; }
+  .pb-fire-right { right: 16px; bottom: 70px; width: 58px; height: 58px; }
+  .pb-power { right: 86px; bottom: 146px; width: 54px; height: 54px; }
+  .pb-reload { right: 86px; bottom: 76px; width: 50px; height: 50px; }
+  .pb-melee { right: 86px; top: 104px; width: 46px; height: 46px; }
+
+  .pad-weapon-tray {
+    bottom: 12px;
+    gap: 5px;
+  }
+
+  .pad-w-card {
+    width: 72px;
+    height: 36px;
+  }
+}

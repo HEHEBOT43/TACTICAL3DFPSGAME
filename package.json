@@ -1,0 +1,25 @@
+{
+  "name": "vanguard-metro-ops",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "server": "node server/index.mjs",
+    "phone-usb": "powershell -ExecutionPolicy Bypass -File scripts/connect-phone-usb.ps1"
+  },
+  "dependencies": {
+    "@types/qrcode": "^1.5.6",
+    "qrcode": "^1.5.4",
+    "three": "^0.172.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "cf": "^0.15.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}
